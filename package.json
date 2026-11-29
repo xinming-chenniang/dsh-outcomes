@@ -33,7 +33,9 @@
     "./store": "./lib/store.js",
     "./page": "./lib/page.js",
     "./package.json": "./package.json",
-    "./web": "./lib/index.js"
+    "./web": "./lib/index.js",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json"
   },
   "bin": {
     "dsh-outcomes": "bin/dsh-outcomes.mjs"
@@ -52,7 +54,9 @@
     "README.en.md",
     "SECURITY.md",
     "CONTRIBUTING.md",
-    "LICENSE"
+    "LICENSE",
+    "locale",
+    "icon.svg"
   ],
   "engines": {
     "node": ">=20",
@@ -95,5 +99,6 @@
     "@deepseek-ai/dsh-client-ui-settings": {
       "optional": true
     }
-  }
+  },
+  "icon": "./icon.svg"
 }

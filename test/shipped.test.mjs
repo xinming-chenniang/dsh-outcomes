@@ -85,9 +85,18 @@ test('随包文档的相对链接必须指向随包文件（不然用户点到�
 })
 
 test('package.json 的入口都指向真实文件', () => {
+  /** 通配目标（如 `./locale/*.json`）按「目录里至少有一个匹配文件」判定。 */
+  const targetExists = (target) => {
+    if (!target.includes('*')) return existsSync(join(ROOT, target))
+    const cut = target.lastIndexOf('/')
+    const dir = join(ROOT, target.slice(0, cut))
+    const pattern = target.slice(cut + 1)
+    const re = new RegExp(`^${pattern.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*')}$`)
+    return existsSync(dir) && readdirSync(dir).some((name) => re.test(name))
+  }
   for (const [key, value] of Object.entries(PKG.exports)) {
     const target = typeof value === 'string' ? value : value.default
-    assert.ok(existsSync(join(ROOT, target)), `exports["${key}"] → ${target} 不存在`)
+    assert.ok(targetExists(target), `exports["${key}"] → ${target} 不存在`)
   }
   for (const target of Object.values(PKG.bin ?? {})) {
     assert.ok(existsSync(join(ROOT, target)), `bin → ${target} 不存在`)
