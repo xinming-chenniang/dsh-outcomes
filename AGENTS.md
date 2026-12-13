@@ -15,15 +15,8 @@
 
 ### 2026-11-24（0.1.4）：HTTP 路由补 DSH 访问检查
 
-- 由来：市场维护者的 post-merge 审计在 `dsh-button` 上指出同一处问题后，复查本插件发现 `/__dsh-outcomes/*`
-  前缀路由（含**写**操作）只做了自造 loopback + 同源，没有走宿主准入 —— 浏览器里任意网页都能读清单、改清单。
-- 改法：`guardHttp()` 第一道问 `ctx.connection.requestRejection(req)`，401/403 原样回、被拒写入不落盘；
-  `inject` 加 `connection`；loopback / 同源保留为纵深防御；`SECURITY.md` 删掉「路由没有鉴权」那条已知取舍。
-- 验证：`npm test` **104/104**（新增 3 例 + 钉 inject）；反向验证（fence 改恒假 → `actual: 200, expected: 403`）；
-  `npm run preflight` 通过；`npm pack` = 32 文件 / 223.5 kB，shasum `dcf15b76…`。
-- 发布：tag `v0.1.4` + GitHub Release（资产 `dsh-outcomes-0.1.4.tgz`，223,466 B，URL HEAD 200）→ `npm stage publish`（stage `bd1a9892-…`）→ approve 过浏览器 OTP → `dist-tags` = **0.1.4**、npm tarball HEAD 200、shasum `dcf15b76…` 与本地 pack 一致；市场 PR **#18429 已 MERGED（2026-11-24）**。
-- 已实测（2026-11-25 01:3x 重启后）：无凭证 `GET /__dsh-outcomes/api/status` → **401** `{"ok":false,"error":"unauthorized",...}`（旧代码这里是 200 + 清单统计），fence 已生效。
-- 顺带纠正：老文档写「npm 0.1.3 / 市场钉 0.1.2」已过时 —— 0.1.3 曾发布、条目后来跟到了 v0.1.3，但从没为 0.1.3 开过 PR。
+- 判据：`guardHttp()` 第一道走 `ctx.connection.requestRejection(req)`，401/403 原样回、被拒写入不落盘；`inject` 加 `connection`；loopback / 同源只作纵深防御。
+- 验收：无凭证 `GET /__dsh-outcomes/api/status` → **401** `{"ok":false,"error":"unauthorized",...}`；`npm test` 应 **104/104**。
 
 ## 硬规则
 
