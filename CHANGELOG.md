@@ -2,6 +2,10 @@
 
 > 按版本记录"改了什么、为什么、怎么验证的"。当前用法看 [README.md](README.md)。
 
+## 0.1.5 — 2026-12-13
+
+- 补顶层 `engines.dsh`（`>=0.2.0-rc.2 <0.4.0`），符合 DSH 0.3.0 的兼容性声明口径（原来写在非标准的 `dsh.engines.dsh` 里）。
+
 ## 0.1.4 — 2026-11-24：HTTP 路由补上 DSH 访问检查（安全修复）
 
 - **fix（宿主半部 `lib/index.js`）**：`/__dsh-outcomes/*` 的准入第一道改为宿主 `ctx.connection.requestRejection`
