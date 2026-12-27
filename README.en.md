@@ -181,7 +181,7 @@ organised by symptom, each with its cause and how to check it.
 - **No content indexing**: search covers title / source / note / type / path, **not** file bodies.
 - **Client-half load failures are silent** (host behaviour): if "Settings → Outcomes" does not show up,
   check that `dsh.client`'s `id` equals the package name — see [`docs/CLIENT-HALF.md`](docs/CLIENT-HALF.md).
-- **DSH version**: `engines.dsh >= 0.2.0-rc.2` (written against that build's client assembly contract).
+- **DSH version**: `engines.dsh >= 0.2.0-rc.2 <0.5.0-0` (written against the 0.2.x client assembly contract; checked on 0.4.0-rc.1).
 
 ## Development
 

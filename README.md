@@ -1,6 +1,6 @@
 # dsh-outcomes —— DSH 成果管理器
 
-> 当前版本：`0.1.5`（2026-11-24）
+> 当前版本：`0.1.6`（2026-12-27）
 
 > 把「最终成果」变成一等公民：**agent 登记，人看图，脚本能查**。
 >
@@ -41,7 +41,7 @@
 
 ### 方式一：npm / 插件管理器（推荐）
 
-npm 已发布 `dsh-outcomes@0.1.5`；桌面端走 **设置 → 插件 → 添加插件**（输入 `dsh-outcomes`），
+npm 已发布 `dsh-outcomes@0.1.6`；桌面端走 **设置 → 插件 → 添加插件**（输入 `dsh-outcomes`），
 CLI 用下面的命令，装完重启 DSH（bundle 只在启动时装载）：
 
 ```
@@ -54,13 +54,13 @@ dsh plugin --profile <profile> add dsh-outcomes
 dsh plugin --profile <profile> add github:xinming-chenniang/dsh-outcomes
 ```
 
-也可以把 Release 资产 `dsh-outcomes-0.1.5.tgz` 交给插件管理器安装。
+也可以把 Release 资产 `dsh-outcomes-0.1.6.tgz` 交给插件管理器安装。
 
 或把包名加进 profile 的 `package.json`：
 
 ```json
 {
-  "dependencies": { "dsh-outcomes": "^0.1.5" },
+  "dependencies": { "dsh-outcomes": "^0.1.6" },
   "dsh": { "profile": { "bundles": ["@deepseek-ai/dsh-base", "@deepseek-ai/dsh-web-app", "dsh-outcomes"] } }
 }
 ```
@@ -193,7 +193,8 @@ dsh-outcomes dir          # 打印当前生效的数据目录（脚本用）
 | DSH 版本 | 结果 |
 |---|---|
 | `0.2.1-rc.2` | 已测：插件 active，`/__dsh-outcomes/api/status` 返回 200；`node --test` 99/99 |
-| 其他版本 | 未测；`package.json` 只声明 `engines.dsh >= 0.2.0-rc.2` |
+| `0.4.0-rc.1` | 2026-12-27 核对：升级指南 0.4 三节无相关接口变更；`engines` 上界放宽到 `<0.5.0-0`；`node --test` 104/104 |
+| 其他版本 | 未测；`package.json` 声明 `engines.dsh >= 0.2.0-rc.2 <0.5.0-0` |
 
 ## 已知限制
 
@@ -211,7 +212,7 @@ dsh-outcomes dir          # 打印当前生效的数据目录（脚本用）
 - **不做内容索引**：搜索只覆盖标题/来源/备注/类型/路径，**不读文件正文**（也就搜不到正文里的词）。
 - **客户端半部的加载失败是静默的**（宿主的既有行为）：如果"设置 → Outcomes"没出现，
   先看 `dsh.client` 的 `id` 是否等于包名 —— 见 [`docs/CLIENT-HALF.md`](docs/CLIENT-HALF.md)。
-- **DSH 版本**：`engines.dsh >= 0.2.0-rc.2`（按该版本的客户端装配契约写的）。
+- **DSH 版本**：`engines.dsh >= 0.2.0-rc.2 <0.5.0-0`（按 0.2.x 的客户端装配契约写的；0.4.0-rc.1 已核对）。
 
 ## 卸载
 
